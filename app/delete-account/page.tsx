@@ -34,11 +34,18 @@ export default function DeleteAccountPage() {
             <li>ClubBeans uygulamasını aç</li>
             <li>Profil sekmesine git</li>
             <li>
-              <strong>Ayarlar → Gizlilik → Hesap Silme</strong>
+              Dişli simgesine (<strong>Ayarlar</strong>) dokun
             </li>
-            <li>Şifreni girerek onayla</li>
-            <li>Hesap 30 gün içinde tamamen silinir</li>
+            <li>
+              <strong>Giriş İşlemleri</strong> bölümünde <strong>Hesabı Sil</strong>&apos;e dokun
+            </li>
+            <li>Açılan kutuda silmeyi onayla</li>
+            <li>Hesabın hemen kapanır; hesap kaydın 30 gün içinde kalıcı olarak silinir</li>
           </ol>
+          <p>
+            Uygulama içinden sildiğinde kulüp sahibiysen kulübün kapatılır; kulübünün henüz
+            başlamamış, yalnız üyelere açık ya da davetli etkinlikleri iptal edilir.
+          </p>
 
           <h2>Yöntem 2 — E-posta ile Talep</h2>
           <p>
@@ -61,8 +68,8 @@ export default function DeleteAccountPage() {
           <h2>Silinecek Veriler</h2>
           <ul>
             <li>Profil bilgileri (isim, biyografi, avatar)</li>
-            <li>E-posta ve telefon numarası</li>
-            <li>Oluşturduğunuz etkinlikler ve gönderiler</li>
+            <li>E-posta adresi</li>
+            <li>Gönderiler, yorumlar ve beğeniler</li>
             <li>Kulüp ve topluluk üyelik ilişkileri</li>
             <li>Bildirim ve uygulama tercihleri</li>
             <li>Konum geçmişi</li>
@@ -86,11 +93,12 @@ export default function DeleteAccountPage() {
             <strong>geri dönüşü olmayacak şekilde</strong> silinir.
           </p>
 
-          <h2>Geri Alma (30 günlük pencere)</h2>
+          <h2>Geri Alma</h2>
           <p>
-            Hesap silme talebinden sonra <strong>30 gün</strong> içinde uygulamaya aynı e-posta ile
-            giriş yapılırsa silme iptal edilebilir. 30. günden sonra tüm veriler kalıcı olarak
-            silinir ve geri getirilemez.
+            Hesap silme geri alınamaz: hesap hemen kapanır ve bu hesapla yeniden giriş yapılamaz.
+            Hesap kaydınız silindikten sonra aynı e-posta adresiyle yeniden kayıt olabilirsiniz.
+            Hesabınızın yanlışlıkla silindiğini düşünüyorsanız{' '}
+            <a href="mailto:support@clubbeans.com">support@clubbeans.com</a> adresine yazın.
           </p>
 
           <h2>Sorularınız İçin</h2>
