@@ -45,7 +45,7 @@ const faqs = [
   },
   {
     q: 'Hesabımı nasıl silerim?',
-    a: 'Uygulama içinden Ayarlar → Gizlilik → Hesap Silme adımından. Veya /delete-account sayfasından manuel talep gönderebilirsin. 30 gün içinde tüm veriler silinir.',
+    a: 'Uygulamada Profil sekmesindeki dişli simgesine (Ayarlar) dokun, Giriş İşlemleri bölümünde Hesabı Sil\'i seçip onayla. Uygulamaya erişemiyorsan /delete-account sayfasındaki e-posta yoluyla talep gönderebilirsin. Hesabın hemen kapanır, hesap kaydın 30 gün içinde kalıcı olarak silinir; silme geri alınamaz.',
   },
 ];
 
