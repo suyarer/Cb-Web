@@ -24,7 +24,8 @@ import { istemciIp } from '@/lib/istemciIp';
 const META_API_VERSION = 'v21.0';
 const META_API_BASE = `https://graph.facebook.com/${META_API_VERSION}`;
 
-export type CapiEventName = 'Lead' | 'ViewContent' | 'PageView' | 'Subscribe';
+/** Standart olaylar + sitenin özel olayı AppDownloadClick (mağaza düğmesi; piksel trackCustom ile aynı ad + kimlik). */
+export type CapiEventName = 'Lead' | 'ViewContent' | 'PageView' | 'Subscribe' | 'AppDownloadClick';
 
 export type CapiEventInput = {
   /** Standart Meta event adı */

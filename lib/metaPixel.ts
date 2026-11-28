@@ -13,6 +13,7 @@
  */
 
 import { getConsent } from '@/lib/consent';
+import type { CapiEventName } from '@/lib/metaCapi';
 
 declare global {
   interface Window {
@@ -136,6 +137,10 @@ export function trackViewContent(params: ViewContentParams = {}): string | null 
  * indirmeye niyetleniyor. Meta lookalike için en kaliteli tohum (waitlist Lead'inden
  * daha güçlü). Custom event — Ads Manager'da bundan Custom Audience → Lookalike kurulur.
  *
+ * Çift kanal (2026-11-28): piksel çağrısının hemen ardından aynı event_id ile Dönüşüm API'sine de gider
+ * (piksel engellendiğinde sunucu kopyası sayılır, Meta aynı ad + kimlikle tekilleştirir). Onay kapısı ikisi için
+ * de aynı: onay yoksa ne piksel ne sunucu olayı. sendCapi keepalive ile gider ve beklenmez → mağaza açılışı gecikmez.
+ *
  * Returns: event_id
  */
 export function trackDownloadClick(
@@ -151,10 +156,15 @@ export function trackDownloadClick(
       { platform, source, content_category: 'app-download' },
       { eventID: eventId },
     );
-    return eventId;
   } catch {
     return null;
   }
+  void sendCapi({
+    eventName: 'AppDownloadClick',
+    eventId,
+    customData: { platform, source, content_category: 'app-download' },
+  });
+  return eventId;
 }
 
 /**
@@ -187,7 +197,7 @@ export function trackCustom(eventName: string, params: Record<string, unknown> =
  * Hatalı durumda sessiz fail — site fonksiyonelliğini etkilemez.
  */
 export async function sendCapi(payload: {
-  eventName: 'Lead' | 'ViewContent' | 'PageView' | 'Subscribe';
+  eventName: CapiEventName;
   eventId: string;
   email?: string;
   /** Opsiyonel — form telefon istemiyor şu an, gelecek için açık */

@@ -11,6 +11,7 @@
 
 import {
   type CapiEventInput,
+  type CapiEventName,
   extractUserDataFromRequest,
   sendCapiEvent,
 } from '@/lib/metaCapi';
@@ -20,7 +21,7 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 type ClientPayload = {
-  eventName: 'Lead' | 'ViewContent' | 'PageView' | 'Subscribe';
+  eventName: CapiEventName;
   eventId: string;
   eventSourceUrl: string;
   email?: string;
