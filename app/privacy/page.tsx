@@ -22,7 +22,7 @@ export default function PrivacyPage() {
         <article className="prose-legal">
           <h1>Gizlilik Politikası</h1>
           <p className="text-sm text-zinc-500 font-mono">
-            Yürürlük tarihi: 17 Nisan 2026 · Son güncelleme: 19 Ekim 2026
+            Yürürlük tarihi: 17 Nisan 2026 · Son güncelleme: 28 Kasım 2026
           </p>
 
           <p>
@@ -250,8 +250,8 @@ export default function PrivacyPage() {
           <ul>
             <li>
               <strong>Meta Pikseli ve Dönüşüm API&apos;si (Facebook / Instagram):</strong>{' '}
-              reklamlarımızın işe yarayıp yaramadığını ölçmek için. Sayfa görüntülemeleriniz, IP
-              adresiniz ve tarayıcı bilginiz Meta&apos;ya iletilir. Bülten formunu doldurursanız e-posta
+              reklamlarımızın işe yarayıp yaramadığını ölçmek için. Sayfa görüntülemeleriniz, mağaza
+              düğmesine basışlarınız, IP adresiniz ve tarayıcı bilginiz Meta&apos;ya iletilir. Bülten formunu doldurursanız e-posta
               adresiniz geri döndürülemez biçimde şifrelenerek (SHA-256) iletilir; açık hâli gönderilmez.
             </li>
             <li>
