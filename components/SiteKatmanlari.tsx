@@ -6,7 +6,6 @@ import ClientExtras from '@/components/ClientExtras';
 import CookieConsent from '@/components/CookieConsent';
 import CosyMode from '@/components/CosyMode';
 import GutterSprout from '@/components/GutterSprout';
-import LiveTicker from '@/components/LiveTicker';
 import ScrollManager from '@/components/ScrollManager';
 import ScrollRoots from '@/components/ScrollRoots';
 import { izleyicisizMi } from '@/lib/hazirGiris';
@@ -18,7 +17,8 @@ import { izleyicisizMi } from '@/lib/hazirGiris';
  * dayanıyor (sentez §C2). Root layout'un global yükü bu varsayımı çökertiyordu:
  *   - grain-overlay: fixed inset-0 mix-blend-overlay → oyunun 13 hareketli
  *     will-change katmanının ÜSTÜNDE her frame tüm viewport'u yeniden karıştırır
- *   - LiveTicker: 9sn/30sn setInterval React commit'leri + oyunun üstüne şerit
+ *   - (LiveTicker 2026-12-06'da sitenin TÜMÜNDEN kaldırıldı: etkinlik sayısı ve semt Math.random
+ *     üretiyordu — ölçülmemiş sayı dış metinde yasak; defter cb-web-canli-sayac-rastgele-sayi-2026-11-03)
  *   - ClientExtras → CursorBean: mousemove + 2 spring motion-loop, masaüstünde
  *     oyunun pointer akışıyla yarışır
  *   - ScrollManager / ScrollRoots / CosyMode / GutterSprout: scroll dinleyicileri,
@@ -78,7 +78,6 @@ export default function SiteKatmanlari({ konum }: { konum: 'on' | 'arka' }) {
   }
   return (
     <>
-      <LiveTicker />
       <ClientExtras />
       <CookieConsent />
     </>
