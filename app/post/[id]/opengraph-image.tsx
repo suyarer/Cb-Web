@@ -24,9 +24,12 @@ export default async function Image({
   const durum = await getPostDurum(id);
   const post = durum.tur === 'gorunur' ? durum.post : null;
 
+  // Geçici hatada kart NÖTR kalır: sosyal ağlar kartı önbelleğe alır, 'kaldırılmış' yazısı hata geçtikten sonra da görünürdü
+  // (7b bulgusu, sprint baglanti-zinciri-acil-2026-12-11). Marka dili: 'Post' değil 'Gönderi'.
+  const yedek = durum.tur === 'hata' ? 'ClubBeans gönderisi' : 'Özel ya da kaldırılmış gönderi';
   return createOgImage({
-    kicker: 'Post',
-    title: post?.caption?.slice(0, 80) ?? 'Özel ya da kaldırılmış gönderi',
-    subtitle: post?.author ? `@${post.author.username}` : undefined,
+    kicker: 'Gönderi',
+    title: post?.caption?.slice(0, 80) ?? yedek,
+    subtitle: post?.author ? `@${post.author.username}` : 'Uygulamada aç',
   });
 }

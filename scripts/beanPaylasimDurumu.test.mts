@@ -75,6 +75,11 @@ ok(!bittiMi('2026-12-12T17:00:00Z', null, SIMDI), 'gelecek → bitmedi');
   const { d } = await durum(istemci({ data: null, error: null }, { data: { durum: 'auth_required' }, error: null }).i);
   ok(d.tur === 'ozel_kulup', 'gizli kulüp → ozel_kulup');
 }
+// 5b) Oturumlu üye olmayan → members_private da kulübe özel (uygulamadaki ikinci gizli durum)
+{
+  const { d } = await durum(istemci({ data: null, error: null }, { data: { durum: 'members_private' }, error: null }).i);
+  ok(d.tur === 'ozel_kulup', 'members_private → ozel_kulup');
+}
 // 6) Davetli / yok → aynı sızıntısız durum
 {
   const { d } = await durum(istemci({ data: null, error: null }, { data: { durum: 'not_found' }, error: null }).i);

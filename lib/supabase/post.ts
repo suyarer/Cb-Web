@@ -13,7 +13,8 @@ import * as Sentry from '@sentry/nextjs';
 import { cache } from 'react';
 import { supabaseAnon } from './client';
 
-const UUID_RE = /^[0-9a-f-]{36}$/i;
+// Sıkı biçim: gevşek desen 36 karakterlik bozuk kimliği sorguya yolluyor → 22P02 → yanlış 'yüklenemedi' + Sentry gürültüsü (7b).
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export interface PostPublic {
   id: string;
@@ -36,7 +37,7 @@ export type PostDurum = { tur: 'gorunur'; post: PostPublic } | { tur: 'ozel_ya_d
 function yakala(hata: unknown) {
   console.error('[paylasim] gönderi okunamadı:', hata);
   Sentry.captureException(hata instanceof Error ? hata : new Error(JSON.stringify(hata)), {
-    tags: { alan: 'paylasim', tur: 'post' },
+    tags: { alan: 'paylasim', tur: 'post', asama: 'satir' },
   });
 }
 

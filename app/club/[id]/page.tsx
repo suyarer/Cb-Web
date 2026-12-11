@@ -35,6 +35,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: `${club.name} — ClubBeans`,
+    // Gizli kulüp arama motorlarına listelenmez (D7 — uygulamada da yalnız kimlik kartı; 7b bulgusu).
+    robots: gizli ? { index: false, follow: false } : undefined,
     description,
     openGraph: {
       title: club.name,
