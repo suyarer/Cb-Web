@@ -11,7 +11,7 @@
 
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { fetchBeanPublic } from '@/lib/supabase/bean';
+import { getBeanDurum } from '@/lib/supabase/bean';
 import { SmartRedirect } from '@/components/SmartRedirect';
 import { kampanyaTemiz, magazaLinki } from '@/lib/appLinks';
 
@@ -22,7 +22,8 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const bean = await fetchBeanPublic(id);
+  const durum = await getBeanDurum(id);
+  const bean = durum.tur === 'gorunur' ? durum.bean : null;
 
   if (!bean) {
     return {
@@ -65,9 +66,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BeanPage({ params, searchParams }: Props) {
   const { id } = await params;
   const sp = (await searchParams) ?? {};
-  const bean = await fetchBeanPublic(id);
-
-  if (!bean) notFound();
+  const durum = await getBeanDurum(id);
+  if (durum.tur !== 'gorunur') notFound();
+  const { bean } = durum;
 
   // Mağaza linkleri kampanya etiketli (2026-09-29): reklam utm_campaign'i ya da masa kimliği → App Store ct / Play referrer
   const kampanya = kampanyaTemiz(sp.utm_campaign, `masa_${id.slice(0, 8)}`);

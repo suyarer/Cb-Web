@@ -8,7 +8,7 @@
  * Sprint: share-2-alpha-web Commit 7
  */
 
-import { fetchBeanPublic } from '@/lib/supabase/bean';
+import { getBeanDurum } from '@/lib/supabase/bean';
 import { createOgImage, ogContentType, ogSize } from '@/lib/ogImage';
 
 export const runtime = 'edge';
@@ -24,7 +24,8 @@ export default async function Image({
   // Next 16: params bir Promise — await edilmezse params.id undefined olur ve görsel her zaman 'bulunamadı' basar
   // (canlı 2026-12-11: açık etkinliğin önizlemesi 'Etkinlik bulunamadı'; sprint baglanti-zinciri-acil-2026-12-11 H2).
   const { id } = await params;
-  const bean = await fetchBeanPublic(id);
+  const durum = await getBeanDurum(id);
+  const bean = durum.tur === 'gorunur' ? durum.bean : null;
 
   return createOgImage({
     kicker: 'Etkinlik',
