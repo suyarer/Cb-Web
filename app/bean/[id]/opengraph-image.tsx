@@ -25,11 +25,19 @@ export default async function Image({
   // (canlı 2026-12-11: açık etkinliğin önizlemesi 'Etkinlik bulunamadı'; sprint baglanti-zinciri-acil-2026-12-11 H2).
   const { id } = await params;
   const durum = await getBeanDurum(id);
-  const bean = durum.tur === 'gorunur' ? durum.bean : null;
+
+  // Görünmeyen durumlarda etkinlik adı karta YAZILMAZ (davetli etkinlik sızmaz); kısa kartta mekân yok (D1).
+  if (durum.tur !== 'gorunur') {
+    const baslik =
+      durum.tur === 'ozel_kulup' ? 'Kulübe özel etkinlik' : durum.tur === 'hata' ? 'ClubBeans etkinliği' : 'Özel etkinlik';
+    return createOgImage({ kicker: 'Etkinlik', title: baslik, subtitle: 'Uygulamada aç' });
+  }
+  const { bean, kisa, iptal, bitti } = durum;
+  const alt = iptal ? 'İptal edildi' : bitti ? 'Sona erdi' : kisa ? (bean.club?.name ?? 'Kulüp üyelerine özel') : bean.venue_name;
 
   return createOgImage({
     kicker: 'Etkinlik',
-    title: bean?.title ?? 'Etkinlik bulunamadı',
-    subtitle: bean?.venue_name ?? undefined,
+    title: bean.title,
+    subtitle: alt ?? undefined,
   });
 }
