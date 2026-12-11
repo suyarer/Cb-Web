@@ -11,6 +11,7 @@
 
 import type { Metadata } from 'next';
 import { getPostDurum } from '@/lib/supabase/post';
+import { durumMetadata } from '@/lib/paylasimMeta';
 import { PaylasimDurumEkrani } from '@/components/paylasim/PaylasimDurumEkrani';
 import { SmartRedirect } from '@/components/SmartRedirect';
 
@@ -24,10 +25,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = durum.tur === 'gorunur' ? durum.post : null;
 
   if (!post) {
-    return {
-      title: `${durum.tur === 'hata' ? 'Gönderi şu an yüklenemedi' : 'Bu gönderi özel ya da artık yok'} — ClubBeans`,
-      robots: { index: false, follow: false },
-    };
+    const hata = durum.tur === 'hata';
+    return durumMetadata(
+      `/post/${id}`,
+      hata ? 'Gönderi şu an yüklenemedi' : 'Bu gönderi özel ya da artık yok',
+      hata ? 'Bir aksilik oldu, birazdan yeniden dene.' : 'Gönderi gizli bir hesaba ya da kulübe ait olabilir ya da kaldırılmış olabilir.',
+    );
   }
 
   const description =

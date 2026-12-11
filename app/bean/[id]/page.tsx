@@ -16,6 +16,7 @@ import type { Metadata } from 'next';
 import { PaylasimDurumEkrani } from '@/components/paylasim/PaylasimDurumEkrani';
 import { SmartRedirect } from '@/components/SmartRedirect';
 import { kampanyaTemiz, magazaLinki } from '@/lib/appLinks';
+import { durumMetadata } from '@/lib/paylasimMeta';
 import type { BeanDurum } from '@/lib/beanPaylasimDurumu';
 import { getBeanDurum } from '@/lib/supabase/bean';
 
@@ -57,7 +58,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const durum = await getBeanDurum(id);
 
   if (durum.tur !== 'gorunur') {
-    return { title: `${DURUM_METNI[durum.tur].baslik} — ClubBeans`, robots: { index: false, follow: false } };
+    const m = DURUM_METNI[durum.tur];
+    return durumMetadata(`/bean/${id}`, m.baslik, m.metin);
   }
 
   const { bean } = durum;

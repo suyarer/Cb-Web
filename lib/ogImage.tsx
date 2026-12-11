@@ -75,19 +75,21 @@ export function createOgImage({ kicker = 'ClubBeans', title, subtitle }: OgParam
               color: '#A8E600',
               fontSize: '18px',
               fontFamily: 'monospace',
-              textTransform: 'uppercase',
               letterSpacing: '0.2em',
             }}
           >
-            {kicker}
+            {/* CSS uppercase Türkçe İ'yi I yapıyordu ('GÖNDERI') — dil kuralıyla JS'de büyüt (baglanti-zinciri-acil 7b sonrası). */}
+            {kicker.toLocaleUpperCase('tr-TR')}
           </div>
         </div>
 
         {/* Middle: Headline */}
         <div
           style={{
-            display: 'flex',
-            flexDirection: 'column',
+            // block + lineClamp: en fazla 3 satır; overflowWrap: boşluksuz uzun metin (ör. bağlantı) kartın sağından taşmasın.
+            display: 'block',
+            lineClamp: 3,
+            overflowWrap: 'anywhere',
             fontSize: title.length > 40 ? '68px' : '84px',
             fontWeight: 900,
             lineHeight: 1.05,

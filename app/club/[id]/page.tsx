@@ -11,6 +11,7 @@
 import type { Metadata } from 'next';
 import { PaylasimDurumEkrani } from '@/components/paylasim/PaylasimDurumEkrani';
 import { getClubDurum } from '@/lib/supabase/club';
+import { durumMetadata } from '@/lib/paylasimMeta';
 import { SmartRedirect } from '@/components/SmartRedirect';
 
 interface Props {
@@ -22,10 +23,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const durum = await getClubDurum(id);
 
   if (durum.tur !== 'gorunur') {
-    return {
-      title: `${durum.tur === 'hata' ? 'Kulüp şu an yüklenemedi' : 'Bu kulüp artık aktif değil'} — ClubBeans`,
-      robots: { index: false, follow: false },
-    };
+    const hata = durum.tur === 'hata';
+    return durumMetadata(
+      `/club/${id}`,
+      hata ? 'Kulüp şu an yüklenemedi' : 'Bu kulüp artık aktif değil',
+      hata ? 'Bir aksilik oldu, birazdan yeniden dene.' : 'Kulüp kapatılmış ya da bağlantı hatalı olabilir.',
+    );
   }
 
   const { club, gizli } = durum;
