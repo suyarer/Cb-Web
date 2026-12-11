@@ -5,7 +5,7 @@
  * Sprint: share-2-alpha-web Commit 8
  */
 
-import { fetchClubPublic } from '@/lib/supabase/club';
+import { getClubDurum } from '@/lib/supabase/club';
 import { createOgImage, ogContentType, ogSize } from '@/lib/ogImage';
 
 export const runtime = 'edge';
@@ -21,13 +21,16 @@ export default async function Image({
   // Next 16: params bir Promise — await edilmezse params.id undefined olur ve görsel her zaman 'bulunamadı' basar
   // (canlı 2026-12-11: açık etkinliğin önizlemesi 'Etkinlik bulunamadı'; sprint baglanti-zinciri-acil-2026-12-11 H2).
   const { id } = await params;
-  const club = await fetchClubPublic(id);
+  const durum = await getClubDurum(id);
+  if (durum.tur !== 'gorunur') return createOgImage({ kicker: 'Kulüp', title: 'ClubBeans kulübü', subtitle: 'Uygulamada aç' });
+  const { club, gizli } = durum;
 
   return createOgImage({
     kicker: 'Kulüp',
-    title: club?.name ?? 'Kulüp bulunamadı',
-    subtitle:
-      club?.member_count !== null && club?.member_count !== undefined
+    title: club.name,
+    subtitle: gizli
+      ? 'Gizli kulüp'
+      : club.member_count !== null && club.member_count > 0
         ? `${club.member_count.toLocaleString('tr-TR')} üye`
         : undefined,
   });

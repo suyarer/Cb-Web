@@ -10,8 +10,8 @@
  */
 
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import { fetchPostPublic } from '@/lib/supabase/post';
+import { getPostDurum } from '@/lib/supabase/post';
+import { PaylasimDurumEkrani } from '@/components/paylasim/PaylasimDurumEkrani';
 import { SmartRedirect } from '@/components/SmartRedirect';
 
 interface Props {
@@ -20,11 +20,12 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const post = await fetchPostPublic(id);
+  const durum = await getPostDurum(id);
+  const post = durum.tur === 'gorunur' ? durum.post : null;
 
   if (!post) {
     return {
-      title: 'Post bulunamadı — ClubBeans',
+      title: `${durum.tur === 'hata' ? 'Gönderi şu an yüklenemedi' : 'Bu gönderi özel ya da artık yok'} — ClubBeans`,
       robots: { index: false, follow: false },
     };
   }
@@ -62,11 +63,29 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PostPage({ params }: Props) {
   const { id } = await params;
-  const post = await fetchPostPublic(id);
-
-  if (!post) notFound();
-
+  const durum = await getPostDurum(id);
   const deepLink = `clubbeans://post/${id}`;
+
+  // Görünmeyen gönderi: nedeni ayırt etmeden tek, sızıntısız metin (H1); mağazaya kendiliğinden atmaz (H3).
+  if (durum.tur !== 'gorunur') {
+    const hata = durum.tur === 'hata';
+    return (
+      <PaylasimDurumEkrani
+        etiket="Gönderi"
+        baslik={hata ? 'Gönderi şu an yüklenemedi' : 'Bu gönderi özel ya da artık yok'}
+        metin={
+          hata
+            ? 'Bir aksilik oldu, bağlantıda sorun yok. Birazdan yeniden dene.'
+            : 'Gönderi gizli bir hesaba ya da kulübe ait olabilir ya da kaldırılmış olabilir. Uygulamada açmayı dene.'
+        }
+        deepLink={deepLink}
+        kampanya={`gonderi_${id.slice(0, 8)}`}
+        ortam="web"
+        yenileHref={hata ? `/post/${id}` : undefined}
+      />
+    );
+  }
+  const { post } = durum;
 
   return (
     <main className="min-h-screen bg-midnight text-white px-6 py-12">
@@ -74,7 +93,7 @@ export default async function PostPage({ params }: Props) {
 
       <div className="max-w-2xl mx-auto">
         <div className="text-acid font-mono text-xs uppercase tracking-widest mb-6">
-          Post · ClubBeans
+          Gönderi · ClubBeans
         </div>
 
         {post.author && (

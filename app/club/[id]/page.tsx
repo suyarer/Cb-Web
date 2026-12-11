@@ -9,8 +9,8 @@
  */
 
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import { fetchClubPublic } from '@/lib/supabase/club';
+import { PaylasimDurumEkrani } from '@/components/paylasim/PaylasimDurumEkrani';
+import { getClubDurum } from '@/lib/supabase/club';
 import { SmartRedirect } from '@/components/SmartRedirect';
 
 interface Props {
@@ -19,18 +19,19 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const club = await fetchClubPublic(id);
+  const durum = await getClubDurum(id);
 
-  if (!club) {
+  if (durum.tur !== 'gorunur') {
     return {
-      title: 'Kulüp bulunamadı — ClubBeans',
+      title: `${durum.tur === 'hata' ? 'Kulüp şu an yüklenemedi' : 'Bu kulüp artık aktif değil'} — ClubBeans`,
       robots: { index: false, follow: false },
     };
   }
 
-  const description =
-    club.description?.slice(0, 160) ??
-    `${club.name} kulübü ve etkinliklerini ClubBeans'te keşfet.`;
+  const { club, gizli } = durum;
+  const description = gizli
+    ? `${club.name} gizli bir kulüp. Katılma isteğini ClubBeans uygulamasından gönderebilirsin.`
+    : (club.description?.slice(0, 160) ?? `${club.name} kulübü ve etkinliklerini ClubBeans'te keşfet.`);
 
   return {
     title: `${club.name} — ClubBeans`,
@@ -61,15 +62,34 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ClubPage({ params }: Props) {
   const { id } = await params;
-  const club = await fetchClubPublic(id);
-
-  if (!club) notFound();
-
+  const durum = await getClubDurum(id);
   const deepLink = `clubbeans://club/${id}`;
+
+  // Görünmeyen kulüp: genel "Bu sayfa yok" yerine neden + uygulamada aç; mağazaya kendiliğinden atmaz (H3).
+  if (durum.tur !== 'gorunur') {
+    const hata = durum.tur === 'hata';
+    return (
+      <PaylasimDurumEkrani
+        etiket="Kulüp"
+        baslik={hata ? 'Kulüp şu an yüklenemedi' : 'Bu kulüp artık aktif değil'}
+        metin={
+          hata
+            ? 'Bir aksilik oldu, bağlantıda sorun yok. Birazdan yeniden dene.'
+            : 'Kulüp kapatılmış ya da bağlantı hatalı olabilir. Uygulamada açmayı dene.'
+        }
+        deepLink={deepLink}
+        kampanya={`kulup_${id.slice(0, 8)}`}
+        ortam="web"
+        yenileHref={hata ? `/club/${id}` : undefined}
+      />
+    );
+  }
+  const { club, gizli } = durum;
 
   return (
     <main className="min-h-screen bg-midnight text-white px-6 py-12">
-      <SmartRedirect deepLink={deepLink} />
+      {/* Gizli kulüpte kişi önce açıklamayı okusun (D7) — kendiliğinden yönlendirme yok. */}
+      {!gizli && <SmartRedirect deepLink={deepLink} />}
 
       <div className="max-w-2xl mx-auto">
         <div className="text-acid font-mono text-xs uppercase tracking-widest mb-6">
@@ -80,13 +100,19 @@ export default async function ClubPage({ params }: Props) {
           {club.name}
         </h1>
 
-        {club.description && (
+        {gizli && (
+          <p className="mb-8 rounded-2xl px-5 py-4 text-base leading-relaxed bg-zinc-900 text-zinc-200 border border-zinc-700">
+            Bu gizli bir kulüp. Etkinliklerini ve üyelerini yalnız üyeler görür; katılma isteğini uygulamadan gönderebilirsin.
+          </p>
+        )}
+
+        {!gizli && club.description && (
           <p className="text-zinc-300 text-lg leading-relaxed mb-8">
             {club.description}
           </p>
         )}
 
-        {club.member_count !== null && club.member_count > 0 && (
+        {!gizli && club.member_count !== null && club.member_count > 0 && (
           <p className="text-zinc-400 mb-12">
             👥 {club.member_count.toLocaleString('tr-TR')} üye
           </p>

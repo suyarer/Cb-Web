@@ -9,6 +9,8 @@
  * Sprint: share-2-alpha-web Commit 5
  */
 
+import * as Sentry from '@sentry/nextjs';
+import { cache } from 'react';
 import { supabaseAnon } from './client';
 
 const UUID_RE = /^[0-9a-f-]{36}$/i;
@@ -24,8 +26,34 @@ export interface PostPublic {
   } | null;
 }
 
-export async function fetchPostPublic(id: string): Promise<PostPublic | null> {
-  if (!UUID_RE.test(id)) return null;
+/**
+ * Paylaşılan gönderi bağlantısının durumu (sprint baglanti-zinciri-acil-2026-12-11). Satır yoksa nedeni AYIRT EDİLMEZ:
+ * gizli yazar / moderasyon / gizli kulüp / silinmiş hepsi tek "özel ya da yok" — ayırmak gönderinin varlığını sızdırır (H1).
+ * Hata ayrı: Sentry'ye gider, "şu an yüklenemedi" gösterilir.
+ */
+export type PostDurum = { tur: 'gorunur'; post: PostPublic } | { tur: 'ozel_ya_da_yok' } | { tur: 'hata' };
+
+function yakala(hata: unknown) {
+  console.error('[paylasim] gönderi okunamadı:', hata);
+  Sentry.captureException(hata instanceof Error ? hata : new Error(JSON.stringify(hata)), {
+    tags: { alan: 'paylasim', tur: 'post' },
+  });
+}
+
+export const getPostDurum = cache(async (id: string): Promise<PostDurum> => {
+  if (!UUID_RE.test(id)) return { tur: 'ozel_ya_da_yok' };
+  if (!supabaseAnon) {
+    yakala(new Error('Supabase istemcisi yok (ortam değişkeni eksik)'));
+    return { tur: 'hata' };
+  }
+  const sonuc = await fetchPostPublic(id);
+  if (sonuc === HATA) return { tur: 'hata' };
+  return sonuc ? { tur: 'gorunur', post: sonuc } : { tur: 'ozel_ya_da_yok' };
+});
+
+const HATA = Symbol('hata');
+
+async function fetchPostPublic(id: string): Promise<PostPublic | null | typeof HATA> {
   if (!supabaseAnon) return null;
 
   const { data, error } = await supabaseAnon
@@ -36,7 +64,11 @@ export async function fetchPostPublic(id: string): Promise<PostPublic | null> {
     .eq('id', id)
     .maybeSingle();
 
-  if (error || !data) return null;
+  if (error) {
+    yakala(error);
+    return HATA;
+  }
+  if (!data) return null;
 
   // Supabase relation array → first element (profiles!user_id 1:1)
   type RawAuthor = {

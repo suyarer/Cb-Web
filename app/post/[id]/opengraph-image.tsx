@@ -5,7 +5,7 @@
  * Sprint: share-2-alpha-web Commit 10
  */
 
-import { fetchPostPublic } from '@/lib/supabase/post';
+import { getPostDurum } from '@/lib/supabase/post';
 import { createOgImage, ogContentType, ogSize } from '@/lib/ogImage';
 
 export const runtime = 'edge';
@@ -21,11 +21,12 @@ export default async function Image({
   // Next 16: params bir Promise — await edilmezse params.id undefined olur ve görsel her zaman 'bulunamadı' basar
   // (canlı 2026-12-11: açık etkinliğin önizlemesi 'Etkinlik bulunamadı'; sprint baglanti-zinciri-acil-2026-12-11 H2).
   const { id } = await params;
-  const post = await fetchPostPublic(id);
+  const durum = await getPostDurum(id);
+  const post = durum.tur === 'gorunur' ? durum.post : null;
 
   return createOgImage({
     kicker: 'Post',
-    title: post?.caption?.slice(0, 80) ?? 'Post bulunamadı',
+    title: post?.caption?.slice(0, 80) ?? 'Özel ya da kaldırılmış gönderi',
     subtitle: post?.author ? `@${post.author.username}` : undefined,
   });
 }
