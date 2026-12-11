@@ -16,9 +16,12 @@ export const alt = 'ClubBeans Bean profili';
 export default async function Image({
   params,
 }: {
-  params: { username: string };
+  params: Promise<{ username: string }>;
 }) {
-  const user = await fetchUserPublic(params.username);
+  // Next 16: params bir Promise — await edilmezse params.username undefined olur ve görsel her zaman 'bulunamadı' basar
+  // (canlı 2026-12-11: açık etkinliğin önizlemesi 'Etkinlik bulunamadı'; sprint baglanti-zinciri-acil-2026-12-11 H2).
+  const { username } = await params;
+  const user = await fetchUserPublic(username);
 
   return createOgImage({
     kicker: 'Bean',

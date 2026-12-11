@@ -16,9 +16,12 @@ export const alt = 'ClubBeans kulüp';
 export default async function Image({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
-  const club = await fetchClubPublic(params.id);
+  // Next 16: params bir Promise — await edilmezse params.id undefined olur ve görsel her zaman 'bulunamadı' basar
+  // (canlı 2026-12-11: açık etkinliğin önizlemesi 'Etkinlik bulunamadı'; sprint baglanti-zinciri-acil-2026-12-11 H2).
+  const { id } = await params;
+  const club = await fetchClubPublic(id);
 
   return createOgImage({
     kicker: 'Kulüp',
