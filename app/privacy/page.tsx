@@ -22,7 +22,7 @@ export default function PrivacyPage() {
         <article className="prose-legal">
           <h1>Gizlilik Politikası</h1>
           <p className="text-sm text-zinc-500 font-mono">
-            Yürürlük tarihi: 17 Nisan 2026 · Son güncelleme: 28 Kasım 2026
+            Yürürlük tarihi: 17 Nisan 2026 · Son güncelleme: 16 Aralık 2026
           </p>
 
           <p>
@@ -53,14 +53,17 @@ export default function PrivacyPage() {
           <h3>2.2. Konum Verisi</h3>
           <ul>
             <li>
-              <strong>Yaklaşık konum:</strong> Yakındaki etkinlikleri listelemek için —
-              yalnızca uygulama açıkken.
+              <strong>Cihaz konumu (izninizle):</strong> yakındaki etkinlikleri göstermek için,
+              yalnızca uygulama açıkken. Arka planda toplanmaz.
             </li>
             <li>
-              <strong>Tam konum (opsiyonel):</strong> Harita keşif özelliği için — sadece siz aktif
-              olarak kullandığınızda. Arka planda toplanmaz.
+              Son bilinen konumunuz sunucumuzda tutulur ve her güncellemede eskisinin üzerine yazılır;
+              konum geçmişi tutulmaz.
             </li>
-            <li>Konum verisi üçüncü taraflarla paylaşılmaz.</li>
+            <li>
+              Mekân ve bölge ararken harita sağlayıcımız Mapbox&apos;a arama metniniz ve yaklaşık
+              (~1 km) bir nokta gönderilir; tam konumunuz gönderilmez.
+            </li>
           </ul>
 
           <h3>2.3. Etkinlik Verileri</h3>
@@ -74,17 +77,28 @@ export default function PrivacyPage() {
           <ul>
             <li>Cihaz modeli, işletim sistemi versiyonu, uygulama versiyonu</li>
             <li>Push bildirim token&apos;ı (bildirim gönderimi için)</li>
-            <li>Crash raporları (Sentry — uygulama kararlılığı için, kişisel veri içermez)</li>
+            <li>
+              Hata raporları (Sentry — uygulama kararlılığı için): hatanın teknik ayrıntısı ve hesabınızın
+              rastgele kimlik numarası; e-posta adresiniz ve adınız gönderilmez.
+            </li>
           </ul>
 
-          <h3>2.5. Kimlik Doğrulama (KYC — opsiyonel)</h3>
+          <h3>2.5. Kimlik Doğrulama</h3>
           <ul>
-            <li>Bazı özelliklerde güvenli topluluk için kimlik doğrulaması istenir.</li>
             <li>
-              Doğrulama üçüncü taraf sağlayıcı (Didit) üzerinden yapılır, biz kimlik belgesi
-              saklamayız.
+              Kimlik doğrulaması iki durumda zorunludur: kulübünüzün ilk etkinliğini yayınlarken ve
+              etkinlik sahibinin &quot;kimlik doğrulaması gerekli&quot; şartı koyduğu bir etkinliğe yer
+              ayırırken. Diğer özellikler için istenmez.
             </li>
-            <li>Yalnızca doğrulama durumu (verified/unverified) tarafımızda tutulur.</li>
+            <li>
+              Doğrulama, açık rızanızla üçüncü taraf sağlayıcı Didit üzerinden yapılır (belge ve yüz
+              görüntüsüyle canlılık kontrolü). Belge ve yüz görüntüleri bize gelmez, bizde saklanmaz.
+            </li>
+            <li>
+              Doğrulama sonunda tarafımızda şunlar tutulur: doğrulama sonucu, 18 yaş sonucu,
+              kimlikteki ad-soyad ve belge numarasının geri döndürülemez özeti (aynı belgeyle birden çok
+              hesap açılmasını önlemek için).
+            </li>
           </ul>
 
           <h3>2.6. Kulüp Kurma Başvuru Formu (Facebook / Instagram reklamı)</h3>
@@ -107,7 +121,13 @@ export default function PrivacyPage() {
 
           <h3>2.7. Web Sitesi (clubbeans.com)</h3>
           <ul>
-            <li>Bülten formunu doldurursanız e-posta adresiniz.</li>
+            <li>
+              Bülten 17 Kasım 2026&apos;da kapandı; yeni e-posta adresi alınmaz ve tanıtım e-postası
+              gönderilmez. Önceden kaydolanların e-posta adresi listede durur; abonelikten çıkış
+              bağlantısı çalışır ve silinmesini{' '}
+              <a href="mailto:privacy@clubbeans.com">privacy@clubbeans.com</a> adresinden
+              isteyebilirsiniz. Listenin yedekleri en geç 6 ay içinde silinir.
+            </li>
             <li>Yalnızca onay verirseniz: Meta Pikseli ve PostHog ölçüm verileri (Bölüm 6).</li>
             <li>
               Vercel&apos;in çerez kullanmayan, günlük sıfırlanan anonim ziyaret sayımı ve performans
@@ -145,7 +165,7 @@ export default function PrivacyPage() {
             <li>
               <strong>Erişimi kaldırma:</strong> ClubBeans&apos;in Google hesabınıza erişimini istediğiniz zaman{' '}
               <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> adresinden
-              kaldırabilir, hesabınızı uygulamada Ayarlar → Hesabı Sil ya da{' '}
+              kaldırabilir, hesabınızı uygulamada Ayarlar → Giriş İşlemleri → Hesabı Sil ya da{' '}
               <a href="https://www.clubbeans.com/delete-account">clubbeans.com/delete-account</a> üzerinden
               silebilirsiniz.
             </li>
@@ -169,13 +189,12 @@ export default function PrivacyPage() {
             <li>Hesap oluşturma ve kimlik doğrulama</li>
             <li>Yakın etkinlik ve topluluk önerisi</li>
             <li>Bildirim gönderimi (push + in-app)</li>
-            <li>Uygulama performans iyileştirmesi (anonim crash raporu)</li>
+            <li>Uygulamanın hatalarını gidermek ve kullanımını iyileştirmek (hata raporları, kullanım ölçümü)</li>
             <li>Yasal yükümlülüklerin yerine getirilmesi</li>
             <li>
               Reklamla gelen kulüp kurma başvurularını değerlendirmek, başvuru sahibiyle telefon veya
               SMS ile iletişime geçmek ve kulübünü kurarken yardımcı olmak
             </li>
-            <li>Onay verenlere yeni masa, kulüp ve etkinlik duyuruları göndermek</li>
             <li>Onay verilirse reklamlarımızın ve web sitesinin nasıl çalıştığını ölçmek</li>
           </ul>
 
@@ -186,21 +205,29 @@ export default function PrivacyPage() {
               talepleri yönetmedeki meşru menfaatimiz (KVKK m.5/2-f).
             </li>
             <li>
-              Bülten e-postaları (ticari elektronik ileti), Meta Pikseli ve PostHog: açık rızanız
-              (KVKK m.5/1). Rızanızı istediğiniz zaman geri alabilirsiniz.
+              Web sitesinde Meta Pikseli ve PostHog: açık rızanız (KVKK m.5/1). Rızanızı istediğiniz
+              zaman geri alabilirsiniz.
+            </li>
+            <li>
+              Uygulamadaki kullanım ölçümü (PostHog): meşru menfaatimiz (KVKK m.5/2-f); başlangıçta
+              açıktır, Bölüm 6&apos;da nasıl kapatacağınız yazılıdır.
             </li>
           </ul>
 
           <h2>4. Veri Saklama Süresi</h2>
           <ul>
             <li>Hesap verileri: Hesabınız aktif olduğu sürece</li>
-            <li>Hesap silme talebinde: 30 gün içinde tüm veriler silinir</li>
+            <li>
+              Hesap silme: hesabınız hemen kapanır, hesap kaydınız 30 gün içinde kalıcı olarak silinir.
+              Silinen hesabın paylaşımlarının kopyası, şikâyet edilmemişse 90 gün, şikâyet edilmişse 3
+              yıl saklanır (olası şikâyet ve resmî talepler için); onay kayıtlarınız ve silme kaydı 3 yıl
+              tutulur.
+            </li>
             <li>Yasal gereklilikler: İlgili mevzuat gereği saklama süreleri (örn. fatura 10 yıl)</li>
             <li>
               Kulüp kurma başvuruları: Meta&apos;nın reklam panelinde ve şirketimizin şifreli
               bilgisayarında tutulur; eşleşme olmazsa en geç 6 ay içinde silinir.
             </li>
-            <li>Ticari ileti onayı: geri alınana kadar; geri alındığında ileti gönderimi durur.</li>
             <li>Çerez tercihiniz: tarayıcınızda, siz değiştirene kadar.</li>
           </ul>
 
@@ -210,14 +237,14 @@ export default function PrivacyPage() {
             <li><strong>Supabase</strong> (uygulama veritabanı + auth + web sitesi toplam sayaçları) — AB/Frankfurt sunucuları</li>
             <li><strong>Google</strong> (Google ile Giriş — kimlik doğrulama; Bölüm 2.8)</li>
             <li><strong>Apple</strong> (Apple ile Giriş — kimlik doğrulama; Bölüm 2.8)</li>
-            <li><strong>Upstash</strong> (lansman e-posta listesi + rate limit) — AB/Frankfurt</li>
-            <li><strong>Resend</strong> (lansman e-postası gönderimi) — AB sunucuları</li>
+            <li><strong>Upstash</strong> (web sitesinde kötüye kullanımı önleyen hız sınırı, oyun skor tablosu, kapanan bültenin eski listesi) — AB/Frankfurt</li>
+            <li><strong>Resend</strong> (veri dışa aktarma bağlantısı gibi hizmet e-postaları) — AB sunucuları</li>
             <li><strong>Vercel</strong> (barındırma + analytics + blob yedekleme) — global CDN</li>
             <li><strong>Cloudflare</strong> (DNS + bot koruma — Turnstile)</li>
-            <li><strong>Sentry</strong> (hata raporlama — PII kapalı) — AB sunucuları</li>
+            <li><strong>Sentry</strong> (hata raporlama — hesabın rastgele kimlik numarası; e-posta ve ad gönderilmez) — AB sunucuları</li>
             <li><strong>Expo / EAS</strong> (mobil uygulama için push bildirimleri)</li>
-            <li><strong>Mapbox</strong> (harita görselleri — konum paylaşılmaz)</li>
-            <li><strong>Didit</strong> (KYC — opsiyonel, sadece kullanıcı tercihiyle)</li>
+            <li><strong>Mapbox</strong> (harita görselleri; mekân ve bölge aramasında arama metni ve yaklaşık ~1 km konum — Bölüm 2.2)</li>
+            <li><strong>Didit</strong> (kimlik doğrulama — Bölüm 2.5)</li>
             <li>
               <strong>Meta Platforms Ireland (Facebook / Instagram)</strong> — (1) kulüp kurma başvuru
               formu: form Meta altyapısında doldurulur, yanıtlarınız yurt dışındaki Meta
@@ -225,12 +252,8 @@ export default function PrivacyPage() {
               reklam ölçümü (Bölüm 6).
             </li>
             <li>
-              <strong>PostHog</strong> (web sitesi kullanım analizi ve oturum kaydı — yalnızca açık
-              onayınızla) — AB/Frankfurt sunucuları
-            </li>
-            <li>
-              <strong>İleti Yönetim Sistemi (İYS)</strong> — bülten için ticari ileti onayı verenlerin
-              yasal kaydı
+              <strong>PostHog</strong> (uygulamada kullanım ölçümü; web sitesinde yalnızca açık onayınızla
+              kullanım analizi ve oturum kaydı) — AB/Frankfurt sunucuları
             </li>
           </ul>
           <p>
@@ -244,15 +267,17 @@ export default function PrivacyPage() {
 
           <h2>6. Çerezler ve Ölçüm</h2>
           <p>
-            ClubBeans mobil uygulaması çerez veya pazarlama izleyicisi içermez. Web sitesinde
-            (clubbeans.com) iki ölçüm aracı <strong>yalnızca açık onayınızla</strong> çalışır:
+            ClubBeans mobil uygulamasında reklam veya pazarlama izleyicisi yoktur; uygulamadaki tek
+            ölçüm aracı kullanım ölçümüdür (PostHog, aşağıda). Web sitesinde (clubbeans.com) iki ölçüm
+            aracı <strong>yalnızca açık onayınızla</strong> çalışır:
           </p>
           <ul>
             <li>
               <strong>Meta Pikseli ve Dönüşüm API&apos;si (Facebook / Instagram):</strong>{' '}
               reklamlarımızın işe yarayıp yaramadığını ölçmek için. Sayfa görüntülemeleriniz, mağaza
               düğmesine basışlarınız, IP adresiniz ve tarayıcı bilginiz Meta&apos;ya iletilir. Bülten formunu doldurursanız e-posta
-              adresiniz geri döndürülemez biçimde şifrelenerek (SHA-256) iletilir; açık hâli gönderilmez.
+              adresiniz geri döndürülemez biçimde şifrelenerek (SHA-256) iletilirdi; bülten kapandığı için
+              artık e-posta iletilmez.
             </li>
             <li>
               <strong>PostHog:</strong> siteyi iyileştirmek için tıklamalar, sayfa geçişleri, IP
@@ -297,14 +322,15 @@ export default function PrivacyPage() {
           <p>
             Bu haklarınızı kullanmak için{' '}
             <a href="mailto:privacy@clubbeans.com">privacy@clubbeans.com</a> adresine yazabilir veya
-            uygulama içinden &quot;Hesap Silme&quot; işlemini başlatabilirsiniz. Ticari ileti
-            onayınızı istediğiniz zaman ücretsiz geri alabilirsiniz.
+            uygulama içinden &quot;Hesabı Sil&quot; işlemini başlatabilirsiniz. Verdiğiniz açık
+            rızaları istediğiniz zaman ücretsiz geri alabilirsiniz.
           </p>
 
           <h2>8. Çocukların Gizliliği</h2>
           <p>
-            ClubBeans 16 yaş altı kullanıcılara yönelik değildir. 16 yaş altı bir kullanıcının veri
-            işlediğimizi fark edersek, ilgili verileri derhal sileriz.
+            ClubBeans yalnızca 18 yaşını doldurmuş kişilere hizmet verir; kayıtta doğum yılınız sorulur.
+            18 yaşından küçük bir kullanıcının verisini işlediğimizi fark edersek, ilgili verileri
+            derhal sileriz.
           </p>
 
           <h2>9. Değişiklikler</h2>
@@ -345,7 +371,7 @@ export default function PrivacyPage() {
               <li>
                 <strong>Revoking access:</strong> at{' '}
                 <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>; delete your
-                account in the app (Settings → Delete account) or at{' '}
+                account in the app (Settings → Login → Delete Account) or at{' '}
                 <a href="https://www.clubbeans.com/delete-account">clubbeans.com/delete-account</a>.
               </li>
             </ul>
