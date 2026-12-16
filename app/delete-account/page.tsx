@@ -87,6 +87,11 @@ export default function DeleteAccountPage() {
             <li>
               Yargı kararıyla talep edilen veriler — ilgili mevzuat süresi boyunca
             </li>
+            <li>
+              Silinen hesabın paylaşımlarının kopyası — şikâyet edilmemişse 90 gün, şikâyet edilmişse 3
+              yıl (olası şikâyet ve resmî talepler için)
+            </li>
+            <li>Onay kayıtlarınız ve hesap silme kaydı — 3 yıl (ispat için)</li>
           </ul>
           <p>
             Bu istisnai veriler dışında tüm kişisel veriler 30 gün içinde{' '}
