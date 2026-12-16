@@ -113,8 +113,7 @@ export default function PrivacyPage() {
           <ul>
             <li>
               Kimlik doğrulaması iki durumda zorunludur: kulübünüzün ilk etkinliğini yayınlarken ve
-              etkinlik sahibinin &quot;kimlik doğrulaması gerekli&quot; şartı koyduğu bir etkinliğe yer
-              ayırırken. Diğer özellikler için istenmez.
+              kimlik doğrulaması gerektiren olarak işaretlenmiş bir etkinliğe yer ayırırken. Diğer özellikler için istenmez.
             </li>
             <li>
               Doğrulama, açık rızanızla üçüncü taraf sağlayıcı Didit üzerinden yapılır (belge ve yüz
@@ -175,8 +174,10 @@ export default function PrivacyPage() {
             <li>
               Profiliniz gizli değilse kullanıcı adınız, fotoğrafınız, biyografiniz, doğrulama rozetiniz
               ve 50 ve üzerindeki Güven puanınız, bağlantıyı bilen herkesin açabileceği bir web profil
-              sayfasında görünür; profil, etkinlik ve kulüp sayfaları arama motorlarında listelenmez.
-              Herkese açık profillerin gönderileri de paylaşılan bağlantıyla web&apos;de görüntülenebilir.
+              sayfasında görünür. Herkese açık profillerin gönderileri de paylaşılan bağlantıyla web&apos;de
+              görüntülenebilir. Herkese açık profil, kulüp, etkinlik ve gönderi sayfaları arama motorlarında
+              çıkabilir; gizli profil ve gizli kulüp sayfaları, yalnız üyelere açık ve iptal edilmiş etkinlik
+              sayfaları arama motorlarında listelenmez.
             </li>
           </ul>
 
@@ -243,7 +244,7 @@ export default function PrivacyPage() {
             <li>
               Bu ayar başlangıçta açıktır; uygulamada Ayarlar → Gizlilik ve Verilerim →
               Kişiselleştirilmiş Öneriler&apos;den kapatabilirsiniz. Kapatırsanız davranış kaydı durur ve
-              özetler silinir; akış zamana, konuma, takip ettiklerinize ve kulüplerinize göre sıralanır.
+              özetler silinir (aynı içeriği tekrar göstermemek için gösterim kaydı kısa süre tutulur); akış zamana, konuma, takip ettiklerinize ve kulüplerinize göre sıralanır.
               Profilinizi reklam için kullanmayız.
             </li>
           </ul>
@@ -251,9 +252,10 @@ export default function PrivacyPage() {
           <h3>2.11. Güven Puanı ve Otomatik Kararlar</h3>
           <ul>
             <li>
-              Güven puanınız katılım, geç iptal ve gelmeme kayıtlarınızdan sabit kurallarla otomatik
+              Güven puanınız etkinliklerdeki davranışınızdan (ör. katılım ve seri, geç iptal, gelmeme,
+              katılımınızı teyit etmeme, düzenlediğiniz etkinliğe gelmeme) sabit kurallarla otomatik
               hesaplanır. Geç iptal ve gelmeme puanı düşürür ve geçici olarak yer ayırmanızı engelleyen bir
-              bekleme süresi doğurabilir; puanınız 0&apos;a inerse bilet alamaz ve kulüp kuramazsınız.
+              bekleme süresi doğurabilir; puanınız 0&apos;a inerse etkinliklere yer ayıramaz ve kulüp kuramazsınız.
             </li>
             <li>
               Bu otomatik sonuca{' '}

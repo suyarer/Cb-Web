@@ -41,7 +41,7 @@ const faqs = [
   },
   {
     q: 'Kimlik doğrulama zorunlu mu?',
-    a: 'Temel kullanım için zorunlu değil. İki durumda istenir: kulübünün ilk etkinliğini yayınlarken ve etkinlik sahibinin kimlik doğrulaması şartı koyduğu bir etkinliğe yer ayırırken. Doğrulama Didit üzerinden yapılır; belge ve yüz görüntüleri bizde saklanmaz. Bizde doğrulama sonucu, kimlikteki ad-soyad ve belge numarasının geri döndürülemez özeti tutulur.',
+    a: 'Temel kullanım için zorunlu değil. İki durumda istenir: kulübünün ilk etkinliğini yayınlarken ve kimlik doğrulaması gerektiren olarak işaretlenmiş bir etkinliğe yer ayırırken. Doğrulama Didit üzerinden yapılır; belge ve yüz görüntüleri bizde saklanmaz. Bizde doğrulama sonucu, kimlikteki ad-soyad ve belge numarasının geri döndürülemez özeti tutulur.',
   },
   {
     q: 'Hesabımı nasıl silerim?',
