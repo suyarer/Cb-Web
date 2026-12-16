@@ -48,6 +48,8 @@ export default function PrivacyPage() {
             <li>Kullanıcı adı (zorunlu, profil için)</li>
             <li>Profil fotoğrafı (opsiyonel)</li>
             <li>Biyografi (opsiyonel)</li>
+            <li>Doğum yılı (zorunlu, 18 yaş sınırı için; profilinizde gösterilmez)</li>
+            <li>Kayıtta seçtiğiniz ilgi alanları ve Vibe tercihleri; şehir ve web sitesi (opsiyonel)</li>
           </ul>
 
           <h3>2.2. Konum Verisi</h3>
@@ -69,14 +71,38 @@ export default function PrivacyPage() {
           <h3>2.3. Etkinlik Verileri</h3>
           <ul>
             <li>Katıldığınız etkinlikler, oluşturduğunuz içerikler, yorumlar</li>
-            <li>Kulüp üyelikleri</li>
-            <li>Bildirim tercihleri</li>
+            <li>
+              Yer ayırma, bilet ve girişte okutulan QR kayıtları, bekleme listesi, davetler, iptal ve
+              gelmeme kayıtları
+            </li>
+            <li>Paylaştığınız fotoğraf ve videolar, beğeniler, kaydettikleriniz, takip ve engellemeler</li>
+            <li>Kulüp üyelikleri ve katılma istekleri</li>
+            <li>
+              Etkinlik değerlendirmeniz (puan ve seçtiğiniz etiketler). Etkinlik sahibi yalnızca en az 3
+              değerlendirme toplandığında ve etkinlik bitiminden 48 saat sonra, kimin ne verdiğini
+              göstermeyen toplu özeti görür.
+            </li>
+            <li>Bildirim tercihleri, bildirim kutunuz ve bildirimlerin teslim sonucu</li>
           </ul>
 
           <h3>2.4. Cihaz ve Teknik Veriler</h3>
           <ul>
             <li>Cihaz modeli, işletim sistemi versiyonu, uygulama versiyonu</li>
             <li>Push bildirim token&apos;ı (bildirim gönderimi için)</li>
+            <li>
+              Uygulama açıkken dakikada bir: hesap ve oturum kimliği, uygulama sürümü, platform ve
+              uygulamanın ön planda olup olmadığı (uygulamanın düzgün çalıştığını izlemek için)
+            </li>
+            <li>
+              Kullanım ölçümü (PostHog): hangi ekranların ve işlemlerin kullanıldığı, uygulama sürümü,
+              platform; IP adresinden konum çıkarımı kapalıdır (Bölüm 6)
+            </li>
+            <li>
+              Cihaz izinleri (yalnız izin verirseniz): kamera (bilet QR&apos;ı okutma, fotoğraf çekme),
+              fotoğraf arşivi (paylaşım ve profil fotoğrafı), Face ID / parmak izi (isteğe bağlı
+              uygulama kilidi — doğrulama cihazınızda yapılır, biyometrik veri bize gelmez). Rehberinize
+              erişmeyiz; Android reklam kimliği kullanılmaz.
+            </li>
             <li>
               Hata raporları (Sentry — uygulama kararlılığı için): hatanın teknik ayrıntısı ve hesabınızın
               rastgele kimlik numarası; e-posta adresiniz ve adınız gönderilmez.
@@ -139,6 +165,21 @@ export default function PrivacyPage() {
             </li>
           </ul>
 
+          <h3>2.7a. Sosyal Obezite Oyunu ve Herkese Açık Sayfalar</h3>
+          <ul>
+            <li>
+              Sitedeki Sosyal Obezite oyununu oynarsanız seçtiğiniz takma ad, skorunuz ve oyuna özel
+              anonim bir çerez işlenir; ayrıntılar{' '}
+              <a href="/sosyal-obezite/kvkk">oyunun aydınlatma metnindedir</a>.
+            </li>
+            <li>
+              Profiliniz gizli değilse kullanıcı adınız, fotoğrafınız, biyografiniz, doğrulama rozetiniz
+              ve 50 ve üzerindeki Güven puanınız, bağlantıyı bilen herkesin açabileceği bir web profil
+              sayfasında görünür; profil, etkinlik ve kulüp sayfaları arama motorlarında listelenmez.
+              Herkese açık profillerin gönderileri de paylaşılan bağlantıyla web&apos;de görüntülenebilir.
+            </li>
+          </ul>
+
           <h3 id="google-ile-giris">2.8. Google ile Giriş ve Apple ile Giriş</h3>
           <p>
             &quot;Google ile devam et&quot;i seçtiğinizde Google, izninizle bize şu bilgileri iletir: Google
@@ -184,10 +225,61 @@ export default function PrivacyPage() {
             geçerlidir.
           </p>
 
+          <h3>2.9. Mesajlar</h3>
+          <ul>
+            <li>
+              Birebir ve grup mesajlarınızın içeriği, zamanı, okundu bilgisi ve taraflar sunucumuzda
+              saklanır. Mesajlar uçtan uca şifreli değildir.
+            </li>
+          </ul>
+
+          <h3>2.10. Kişiselleştirilmiş Öneriler</h3>
+          <ul>
+            <li>
+              Akışı neye baktığınıza, neyi beğendiğinize ve nereye katıldığınıza göre sıralarız; bunun
+              için görüntüleme, beğeni, kaydetme, izleme süresi ve &quot;ilgilenmiyorum&quot; gibi davranış
+              kayıtlarınızı ve bunlardan çıkan özetleri işleriz.
+            </li>
+            <li>
+              Bu ayar başlangıçta açıktır; uygulamada Ayarlar → Gizlilik ve Verilerim →
+              Kişiselleştirilmiş Öneriler&apos;den kapatabilirsiniz. Kapatırsanız davranış kaydı durur ve
+              özetler silinir; akış zamana, konuma, takip ettiklerinize ve kulüplerinize göre sıralanır.
+              Profilinizi reklam için kullanmayız.
+            </li>
+          </ul>
+
+          <h3>2.11. Güven Puanı ve Otomatik Kararlar</h3>
+          <ul>
+            <li>
+              Güven puanınız katılım, geç iptal ve gelmeme kayıtlarınızdan sabit kurallarla otomatik
+              hesaplanır. Geç iptal ve gelmeme puanı düşürür ve geçici olarak yer ayırmanızı engelleyen bir
+              bekleme süresi doğurabilir; puanınız 0&apos;a inerse bilet alamaz ve kulüp kuramazsınız.
+            </li>
+            <li>
+              Bu otomatik sonuca{' '}
+              <a href="mailto:privacy@clubbeans.com">privacy@clubbeans.com</a> adresine yazarak itiraz
+              edebilirsiniz; itirazınızı bir çalışanımız inceler.
+            </li>
+            <li>Bean puanı, rozetler, seri ve haftalık lig kayıtlarınız da tutulur.</li>
+          </ul>
+
+          <h3>2.12. Şikâyet, Moderasyon ve Destek</h3>
+          <ul>
+            <li>
+              Yaptığınız ya da hakkınızda yapılan şikâyetler, engellemeler, moderasyon kararları,
+              yaptırımlar ve itirazlar; destek talepleriniz ve yazışmalarınız.
+            </li>
+          </ul>
+
           <h2>3. İşlenme Amaçları</h2>
           <ul>
             <li>Hesap oluşturma ve kimlik doğrulama</li>
-            <li>Yakın etkinlik ve topluluk önerisi</li>
+            <li>Yakın etkinlik ve topluluk önerisi; akışı kişiselleştirmek (Bölüm 2.10)</li>
+            <li>Yer ayırma, bilet, giriş ve etkinlik değerlendirmesini yürütmek</li>
+            <li>Mesajlaşma</li>
+            <li>Gelmemeyi azaltmak için Güven puanını hesaplamak (Bölüm 2.11)</li>
+            <li>Topluluk kurallarını uygulamak, şikâyet ve destek taleplerini sonuçlandırmak</li>
+            <li>Kimlik doğrulama gereken etkinliklerde gerçek ve 18 yaşını doldurmuş kişiyi doğrulamak</li>
             <li>Bildirim gönderimi (push + in-app)</li>
             <li>Uygulamanın hatalarını gidermek ve kullanımını iyileştirmek (hata raporları, kullanım ölçümü)</li>
             <li>Yasal yükümlülüklerin yerine getirilmesi</li>
@@ -217,6 +309,7 @@ export default function PrivacyPage() {
           <h2>4. Veri Saklama Süresi</h2>
           <ul>
             <li>Hesap verileri: Hesabınız aktif olduğu sürece</li>
+            <li>Uygulama kullanım ölçümü (PostHog): 12 ay</li>
             <li>
               Hesap silme: hesabınız hemen kapanır, hesap kaydınız 30 gün içinde kalıcı olarak silinir.
               Silinen hesabın paylaşımlarının kopyası, şikâyet edilmemişse 90 gün, şikâyet edilmişse 3
@@ -243,6 +336,9 @@ export default function PrivacyPage() {
             <li><strong>Cloudflare</strong> (DNS + bot koruma — Turnstile)</li>
             <li><strong>Sentry</strong> (hata raporlama — hesabın rastgele kimlik numarası; e-posta ve ad gönderilmez) — AB sunucuları</li>
             <li><strong>Expo / EAS</strong> (mobil uygulama için push bildirimleri)</li>
+            <li><strong>Google (Firebase Cloud Messaging) ve Apple (APNs)</strong> (bildirimlerin Android ve iPhone cihazlara iletilmesi)</li>
+            <li><strong>Amazon Web Services (SES)</strong> (hesap açma, giriş ve şifre sıfırlama e-postaları)</li>
+            <li><strong>Hostinger</strong> (privacy@ ve diğer kurumsal e-posta kutularımız — bize yazdığınız e-postalar)</li>
             <li><strong>Mapbox</strong> (harita görselleri; mekân ve bölge aramasında arama metni ve yaklaşık ~1 km konum — Bölüm 2.2)</li>
             <li><strong>Didit</strong> (kimlik doğrulama — Bölüm 2.5)</li>
             <li>
@@ -282,6 +378,12 @@ export default function PrivacyPage() {
             <li>
               <strong>PostHog:</strong> siteyi iyileştirmek için tıklamalar, sayfa geçişleri, IP
               adresi (kaba konum için) ve oturum kaydı. Formlara yazdıklarınız kayda girmez.
+            </li>
+            <li>
+              <strong>Uygulamada kullanım ölçümü (PostHog):</strong> uygulamayı iyileştirmek için hangi
+              ekranların ve işlemlerin kullanıldığı ölçülür; oturum kaydı ve IP&apos;den konum çıkarımı
+              kapalıdır. Başlangıçta açıktır; giriş yaptıysanız Ayarlar → Gizlilik ve Verilerim → Analitik
+              Veriler&apos;den kapatabilirsiniz (hesapsız gezinirken açıktır).
             </li>
             <li>
               Reklamdan gelmeniz (bağlantıdaki reklam kimliği) onay sayılmaz; daha önce
