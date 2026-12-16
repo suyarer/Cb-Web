@@ -42,7 +42,7 @@ export default function TermsPage() {
 
           <h2>2. Hesap Açma</h2>
           <ul>
-            <li>16 yaşından büyük olmalısınız.</li>
+            <li>18 yaşını doldurmuş olmalısınız.</li>
             <li>Gerçek bilgilerle kayıt olmalısınız.</li>
             <li>Hesap güvenliğinizden siz sorumlusunuz.</li>
             <li>Her kullanıcı yalnızca 1 kulüp kurabilir.</li>

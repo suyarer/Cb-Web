@@ -9,7 +9,7 @@ import { useRef } from 'react';
 const negatives = [
   'Seni ekranda tutmak için algoritma yazmayız.',
   'Yapay aciliyetle seni geri çağırmayız.',
-  'Davranışını izlemeyiz, verini satmayız.',
+  'Davranışını reklam için kullanmayız, verini satmayız.',
   'Dikkat ekonomisinin bir halkası olmayız.',
 ];
 

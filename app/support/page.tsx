@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     q: 'Neden "anti-platform"?',
-    a: 'Büyük sosyal platformlar kullanıcıyı ürün olarak görür: veriyi satar, algoritma manipüle eder, dikkat ekonomisi kurar. ClubBeans topluluğun kendisini merkeze koyar. Veri satmıyoruz, davranış takip etmiyoruz, algoritma yönlendirmiyor — kiminle buluşacağını sen seçersin.',
+    a: 'Büyük sosyal platformlar kullanıcıyı ürün olarak görür: veriyi satar, algoritma manipüle eder, dikkat ekonomisi kurar. ClubBeans topluluğun kendisini merkeze koyar. Veri satmıyoruz, reklam göstermiyoruz ve davranışını reklam için kullanmıyoruz. Akışı sana uygun etkinlikleri bulman için sıralıyoruz; bu kişiselleştirmeyi Ayarlar’dan kapatabilirsin — kiminle buluşacağını sen seçersin.',
   },
   {
     q: 'Kulüp kurmak için ne gerekli?',
@@ -41,7 +41,7 @@ const faqs = [
   },
   {
     q: 'Kimlik doğrulama zorunlu mu?',
-    a: 'Hayır. Temel kullanım için zorunlu değil. Bazı güvenlik gerektiren özelliklerde (yüksek kontenjanlı etkinlikler, kulüp kurma) opsiyonel kimlik doğrulaması (KYC) istenir. Kimlik belgesi bizde saklanmaz; sadece doğrulama durumu (doğrulandı / doğrulanmadı) tutulur.',
+    a: 'Temel kullanım için zorunlu değil. İki durumda istenir: kulübünün ilk etkinliğini yayınlarken ve etkinlik sahibinin kimlik doğrulaması şartı koyduğu bir etkinliğe yer ayırırken. Doğrulama Didit üzerinden yapılır; belge ve yüz görüntüleri bizde saklanmaz. Bizde doğrulama sonucu, kimlikteki ad-soyad ve belge numarasının geri döndürülemez özeti tutulur.',
   },
   {
     q: 'Hesabımı nasıl silerim?',
